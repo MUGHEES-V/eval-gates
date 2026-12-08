@@ -382,7 +382,9 @@ December 2026, on Windows 11 with Python 3.12.10 (`python --version`):
 - `python tools/make_sample.py --check`: the sample blocks in this file match a fresh run of the example commands. The test suite also runs it.
 - The example commands through the installed `evalgates` command, from a copy of `examples/`.
 
-Not run: the workflow on GitHub, Python 3.11 and 3.13 (the workflow asks for both, and I ran only 3.12), Linux and macOS, and the CI step shown above.
+- On GitHub Actions, on Linux: the first push ran `pytest` and `python tools/mutants.py` on Python 3.11 and on 3.13, and both jobs passed.
+
+Not run: macOS, and the CI step shown above under "In CI".
 
 ## Limits
 
@@ -393,7 +395,7 @@ Not run: the workflow on GitHub, Python 3.11 and 3.13 (the workflow asks for bot
 - **Metric paths split on dots.** A key that contains a dot cannot be addressed.
 - **Equality is exact.** `==` on floats is exact. Use `within` for numbers that come out of a calculation.
 - **Results are JSON only.**
-- **CI.** The workflow file has not run on GitHub yet. I tested on Windows with one Python version.
+- **Platforms.** Tested on Windows with Python 3.12 and on Linux in CI with 3.11 and 3.13. Not on macOS.
 
 ## Licence
 
