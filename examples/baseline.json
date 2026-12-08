@@ -1,0 +1,7 @@
+{
+  "_note": "MADE-UP EXAMPLE. Pretend results of an older model. Not from a real run.",
+  "split": "sealed",
+  "test": {
+    "macro_f1": 0.81
+  }
+}

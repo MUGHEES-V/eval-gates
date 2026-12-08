@@ -1,0 +1,14 @@
+{
+  "_note": "MADE-UP EXAMPLE. Pretend results of a second look at the sealed split. Not from a real run.",
+  "split": "sealed",
+  "gates_sha256": "d89874291b9a7586405f253aa6a793bafff9f356c7c6e7f5472536868b1a8285",
+  "test": {
+    "accuracy": { "value": 0.89, "low": 0.86, "high": 0.92 },
+    "macro_f1": 0.79,
+    "bias": 0.02,
+    "latency_ms_p95": 125
+  },
+  "evidence": {
+    "site_holdout": true
+  }
+}

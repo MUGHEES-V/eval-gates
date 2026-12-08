@@ -1,0 +1,13 @@
+{
+  "_note": "MADE-UP EXAMPLE. Pretend results on a validation split. Not from a real run.",
+  "split": "validation",
+  "test": {
+    "accuracy": { "value": 0.87, "low": 0.82, "high": 0.91 },
+    "macro_f1": 0.79,
+    "bias": 0.012,
+    "latency_ms_p95": 98
+  },
+  "evidence": {
+    "site_holdout": false
+  }
+}

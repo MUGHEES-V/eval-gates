@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# files that the example commands create when you run them in examples/
+examples/*.lock
+examples/*.ledger.jsonl

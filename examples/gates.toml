@@ -1,0 +1,47 @@
+# MADE-UP EXAMPLE. These pass marks are for a pretend image classifier and
+# belong to no real project. They show the format; the numbers mean nothing.
+
+title = "pretend classifier, made-up example"
+
+[[gate]]
+name = "accuracy, lower bound"
+metric = "test.accuracy"
+op = ">="
+threshold = 0.85
+use = "low"
+note = "judge the low end of the interval, so a lucky split cannot carry it"
+
+[[gate]]
+name = "macro F1"
+metric = "test.macro_f1"
+op = ">="
+threshold = 0.80
+note = "the classes are uneven, so accuracy alone can hide a weak class"
+
+[[gate]]
+name = "prediction bias"
+metric = "test.bias"
+op = "within"
+target = 0.0
+tolerance = 0.02
+note = "the mean prediction should sit close to the mean label"
+
+[[gate]]
+name = "p95 latency (ms)"
+metric = "test.latency_ms_p95"
+op = "<="
+threshold = 120
+
+[[gate]]
+name = "held out by site"
+kind = "evidence"
+metric = "evidence.site_holdout"
+note = "the test pictures must come from sites the model never saw"
+
+[[gate]]
+name = "no worse than the baseline (macro F1)"
+kind = "baseline"
+metric = "test.macro_f1"
+better = "higher"
+margin = 0.01
+note = "a new model may not give up more than one point against the old one"
