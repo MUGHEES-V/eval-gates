@@ -104,7 +104,10 @@ def mono_font(width: int) -> tuple[ImageFont.FreeTypeFont, float]:
             continue
         size = 20 * room / font.getlength("M" * COLS)
         font = ImageFont.truetype(name, size)
-        return font, font.getlength("M")
+        while font.getlength("M" * COLS) > room:  # hinting can round each character's width up
+            size -= 0.25
+            font = ImageFont.truetype(name, size)
+        return font, font.getlength("M" * COLS) / COLS
     raise SystemExit("clip: no monospace font found; add one to MONO")
 
 
