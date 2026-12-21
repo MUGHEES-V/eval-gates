@@ -4,6 +4,10 @@
 
 I wrote this to settle one question before a model is trained: what counts as good enough. You write the pass marks into a file, seal the file, run the evaluation, and the tool prints a verdict per mark and fails the build if any mark is missed. It refuses to give a verdict if the file was edited after it was sealed.
 
+![A terminal: the pass marks are sealed, then the sealed results are checked and every mark passes](media/clip.gif)
+
+Drawn by `tools/clip.py` from a fresh run of two of the commands below (the seal, then the check on the sealed results), with the clock fixed as in the samples. The pace is set for reading.
+
 It has no dependencies and needs Python 3.11 or later. It checks numbers that you give it. It does not compute metrics.
 
 Every file in `examples/` is made up. The classifier, the numbers and the pass marks belong to no real project.
@@ -357,6 +361,8 @@ evalgates check gates.toml results_sealed.json --baseline baseline.json
 ```
 
 That writes `gates.toml.lock` and a ledger into `examples/`. Both are in `.gitignore`. Delete them to start again.
+
+To redraw the clip at the top, run `python tools/clip.py --out media/clip.gif`. It needs Pillow and ffmpeg.
 
 To rewrite the sample blocks in this file after a change, run `python tools/make_sample.py`. `python tools/make_sample.py --check` fails if the file differs from a fresh run, and the test suite runs that check.
 
