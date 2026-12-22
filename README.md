@@ -4,9 +4,9 @@
 
 I wrote this to settle one question before a model is trained: what counts as good enough. You write the pass marks into a file, seal the file, run the evaluation, and the tool prints a verdict per mark and fails the build if any mark is missed. It refuses to give a verdict if the file was edited after it was sealed.
 
-![A terminal: the pass marks are sealed, then the sealed results are checked and every mark passes](media/clip.gif)
+![A short teaser in big type over quotes from a real run: the pass marks are written and sealed, the check confirms the seal, every mark gets a PASS and the build passes](media/clip.gif)
 
-Drawn by `tools/clip.py` from a fresh run of two of the commands below (the seal, then the check on the sealed results), with the clock fixed as in the samples. The pace is set for reading.
+Drawn by `tools/clip.py` from a fresh run of two of the commands below (the seal, then the check on the sealed results), with the clock fixed as in the samples. The headlines are the clip's own words. Everything in monospace is quoted from that run, and the script stops if a quote is not there.
 
 It has no dependencies and needs Python 3.11 or later. It checks numbers that you give it. It does not compute metrics.
 
